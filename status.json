@@ -1,8 +1,13 @@
 {
- "lastCheck": "2026-11-30T13:11",
- "lastResult": "Checked — nothing due",
- "dataUpdated": "2026-11-30T03:11",
+ "lastCheck": "2026-12-01T04:03",
+ "lastResult": "Full update (nightly check)",
+ "dataUpdated": "2026-12-01T04:03",
  "history": [
+  [
+   "2026-12-01T04:03",
+   "full",
+   "Full update (nightly check)"
+  ],
   [
    "2026-11-30T13:11",
    "skip",
@@ -195,11 +200,6 @@
   ],
   [
    "2026-11-28T18:41",
-   "live",
-   "Game day — tables kept up to date"
-  ],
-  [
-   "2026-11-28T18:10",
    "live",
    "Game day — tables kept up to date"
   ]
