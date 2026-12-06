@@ -2,8 +2,8 @@
 
 This file is rewritten every time the update job runs (Swedish time).
 
-- **Last run:** 2026-12-06 15:52 — Live mode: waiting for / checking the game
-- **Data last refreshed:** 2026-12-06 15:52
+- **Last run:** 2026-12-06 15:54 — Game day — tables kept up to date
+- **Data last refreshed:** 2026-12-06 15:54
 
 GitHub decides when scheduled runs actually start, and sometimes skips them; see the README.
 
@@ -11,6 +11,7 @@ GitHub decides when scheduled runs actually start, and sometimes skips them; see
 
 | Time | What happened |
 |---|---|
+| 2026-12-06 15:54 | Game day — tables kept up to date |
 | 2026-12-06 15:52 | Live mode: waiting for / checking the game |
 | 2026-12-06 15:39 | Live update (1 game(s) in progress) |
 | 2026-12-06 15:24 | Live update (1 game(s) in progress) |
@@ -50,4 +51,3 @@ GitHub decides when scheduled runs actually start, and sometimes skips them; see
 | 2026-12-05 15:34 | Live mode: waiting for / checking the game |
 | 2026-12-05 15:21 | Live update (1 game(s) in progress) |
 | 2026-12-05 15:05 | Live update (1 game(s) in progress) |
-| 2026-12-05 14:50 | Live update (1 game(s) in progress) |
