@@ -1,8 +1,13 @@
 {
- "lastCheck": "2026-12-06T12:46",
+ "lastCheck": "2026-12-06T13:17",
  "lastResult": "Game day — next game 14:15",
- "dataUpdated": "2026-12-06T12:46",
+ "dataUpdated": "2026-12-06T13:16",
  "history": [
+  [
+   "2026-12-06T13:17",
+   "live",
+   "Game day — next game 14:15"
+  ],
   [
    "2026-12-06T12:46",
    "live",
@@ -197,11 +202,6 @@
    "2026-12-04T19:56",
    "full",
    "Full update (weekend check)"
-  ],
-  [
-   "2026-12-04T10:55",
-   "full",
-   "Full update (daily check (the night run was missed))"
   ]
  ]
 }
