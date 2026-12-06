@@ -2,8 +2,8 @@
 
 This file is rewritten every time the update job runs (Swedish time).
 
-- **Last run:** 2026-12-06 13:47 — Game day — next game 14:15
-- **Data last refreshed:** 2026-12-06 13:47
+- **Last run:** 2026-12-06 13:50 — Run time limit reached — a new run takes over
+- **Data last refreshed:** 2026-12-06 13:50
 
 GitHub decides when scheduled runs actually start, and sometimes skips them; see the README.
 
@@ -11,6 +11,7 @@ GitHub decides when scheduled runs actually start, and sometimes skips them; see
 
 | Time | What happened |
 |---|---|
+| 2026-12-06 13:50 | Run time limit reached — a new run takes over |
 | 2026-12-06 13:47 | Game day — next game 14:15 |
 | 2026-12-06 13:17 | Game day — next game 14:15 |
 | 2026-12-06 12:46 | Game day — next game 14:15 |
@@ -50,4 +51,3 @@ GitHub decides when scheduled runs actually start, and sometimes skips them; see
 | 2026-12-05 12:32 | Game day — next game 14:00 |
 | 2026-12-05 12:02 | Game day — next game 14:00 |
 | 2026-12-05 11:31 | Game day — next game 14:00 |
-| 2026-12-05 02:43 | Checked — nothing due |
