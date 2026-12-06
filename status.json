@@ -1,8 +1,13 @@
 {
- "lastCheck": "2026-12-06T15:39",
- "lastResult": "Live update (1 game(s) in progress)",
- "dataUpdated": "2026-12-06T15:39",
+ "lastCheck": "2026-12-06T15:52",
+ "lastResult": "Live mode: waiting for / checking the game",
+ "dataUpdated": "2026-12-06T15:52",
  "history": [
+  [
+   "2026-12-06T15:52",
+   "live",
+   "Live mode: waiting for / checking the game"
+  ],
   [
    "2026-12-06T15:39",
    "live",
@@ -195,11 +200,6 @@
   ],
   [
    "2026-12-05T14:50",
-   "live",
-   "Live update (1 game(s) in progress)"
-  ],
-  [
-   "2026-12-05T14:34",
    "live",
    "Live update (1 game(s) in progress)"
   ]
