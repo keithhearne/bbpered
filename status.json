@@ -1,8 +1,13 @@
 {
- "lastCheck": "2026-12-12T21:35",
- "lastResult": "Game day — tables kept up to date",
- "dataUpdated": "2026-12-12T21:35",
+ "lastCheck": "2026-12-12T21:47",
+ "lastResult": "Run time limit reached — a new run takes over",
+ "dataUpdated": "2026-12-12T21:47",
  "history": [
+  [
+   "2026-12-12T21:47",
+   "full",
+   "Run time limit reached — a new run takes over"
+  ],
   [
    "2026-12-12T21:35",
    "live",
@@ -197,11 +202,6 @@
    "2026-12-09T05:44",
    "full",
    "Full update (nightly check)"
-  ],
-  [
-   "2026-12-08T20:43",
-   "skip",
-   "Checked — nothing due"
   ]
  ]
 }
