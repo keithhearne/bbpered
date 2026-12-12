@@ -1,8 +1,13 @@
 {
- "lastCheck": "2026-12-12T15:49",
- "lastResult": "Game day — next game 17:45",
- "dataUpdated": "2026-12-12T15:49",
+ "lastCheck": "2026-12-12T16:05",
+ "lastResult": "Run time limit reached — a new run takes over",
+ "dataUpdated": "2026-12-12T16:05",
  "history": [
+  [
+   "2026-12-12T16:05",
+   "full",
+   "Run time limit reached — a new run takes over"
+  ],
   [
    "2026-12-12T15:49",
    "live",
@@ -197,11 +202,6 @@
    "2026-12-06T15:54",
    "live",
    "Game day — tables kept up to date"
-  ],
-  [
-   "2026-12-06T15:52",
-   "live",
-   "Live mode: waiting for / checking the game"
   ]
  ]
 }
