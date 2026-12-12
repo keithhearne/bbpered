@@ -1,8 +1,13 @@
 {
- "lastCheck": "2026-12-12T18:19",
+ "lastCheck": "2026-12-12T18:35",
  "lastResult": "Live mode: waiting for / checking the game",
- "dataUpdated": "2026-12-12T18:19",
+ "dataUpdated": "2026-12-12T18:35",
  "history": [
+  [
+   "2026-12-12T18:35",
+   "live",
+   "Live mode: waiting for / checking the game"
+  ],
   [
    "2026-12-12T18:19",
    "live",
@@ -195,11 +200,6 @@
   ],
   [
    "2026-12-06T20:03",
-   "live",
-   "Game day — tables kept up to date"
-  ],
-  [
-   "2026-12-06T19:32",
    "live",
    "Game day — tables kept up to date"
   ]
