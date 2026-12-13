@@ -1,0 +1,21 @@
+# TEST ONLY — lives on branch overview-scraper. Never writes data.json, live.json or anything on main.
+name: Test overview scraper
+on:
+  push:
+    branches: [overview-scraper]
+    paths: ["scraper/**", ".github/workflows/test-overview.yml"]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install requests==2.32.3 pillow==10.4.0
+      - name: Save sample pages
+        run: python scraper/test/fetch_samples.py
+      - uses: actions/upload-artifact@v4
+        with: {name: samples, path: samples/, retention-days: 3}
