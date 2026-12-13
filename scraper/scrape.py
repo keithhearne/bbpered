@@ -65,9 +65,10 @@ S.headers["User-Agent"] = UA
 S.headers["Accept-Language"] = "sv-SE,sv;q=0.9"
 
 
-# Profixio has refused plain script downloads (HTTP 403) since 10 Dec 2026, while a real browser still gets through
-# (the nightly competition check, which uses one, kept working). So Profixio pages are read with a headless
-# Chromium (Playwright), still with our own User-Agent and the same polite pace. Other sources use requests.
+# Since 10 Dec 2026 Profixio puts its team pages (/teams/...) behind a Cloudflare robot check ("Just a moment..."),
+# which a headless browser doesn't pass either (tested 13 Dec). Category pages, the club list and the home page
+# still answer normally. PROFIXIO_BROWSER = True would read Profixio pages with the headless browser again.
+PROFIXIO_BROWSER = False
 _BROWSER = {}
 PROFIXIO_FAILED = False   # set when a Profixio read fails in the current build; write_status() reports it
 
@@ -117,7 +118,7 @@ def has_browser():
 
 
 def get(url, **kw):
-    use_browser = "profixio.com" in url and not kw and has_browser()
+    use_browser = PROFIXIO_BROWSER and "profixio.com" in url and not kw and has_browser()
     for attempt in range(3):
         try:
             if use_browser:
@@ -130,6 +131,8 @@ def get(url, **kw):
             return r.text
         except Exception as e:  # noqa: BLE001
             print(f"  fetch failed ({attempt + 1}/3): {url} {e}")
+            if "403" in str(e):
+                break  # refused (robot check): asking again right away won't help
             if use_browser and "HTTP" not in str(e):
                 _browser_close()  # a crashed/hung browser: start a fresh one on the next try
             time.sleep(5 * (attempt + 1))
@@ -1077,7 +1080,7 @@ def main():
         out = os.environ.get("GITHUB_OUTPUT")
         if out:
             with open(out, "a") as f:
-                f.write(f"browser={'true' if mode != 'skip' else 'false'}\n")  # Profixio needs the browser on every real run
+                f.write(f"browser={'true' if (needs_browser(force, mode, info, prev) or (PROFIXIO_BROWSER and mode != 'skip')) else 'false'}\n")
         return
     if mode == "skip":
         write_status("Checked — nothing due", "skip")
@@ -1142,6 +1145,9 @@ def main():
             commit("Live update")
             last_main = now()
         prev = data
+        if PROFIXIO_FAILED:  # Profixio is refusing us: don't knock every minute, try again in 15 min
+            log("Profixio failed — waiting 15 min before the next try")
+            time.sleep(15 * 60 - LIVE_STEP)
         end = max([end] + [k + LIVE_AFTER for k, _, done in fixtures(prev) if not done and k <= now() + LIVE_BEFORE])
         stop = handover_at(prev, started, end)
         if now() + timedelta(seconds=LIVE_STEP) > end or now() >= stop:

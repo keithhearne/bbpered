@@ -44,13 +44,13 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install requests==2.32.3 pillow==10.4.0
-      # A browser is needed on every run that fetches data: Profixio only answers real browsers (since Dec 2026).
+      # A browser is only needed for the nightly check for new competitions (and manual runs).
       - name: Plan
         id: plan
         env:
           FORCE: ${{ (github.event_name == 'push' || inputs.force) && '1' || '0' }}
         run: python scraper/scrape.py --plan
-      - name: Install browser (Profixio pages + competition check)
+      - name: Install browser for the competition check
         if: ${{ steps.plan.outputs.browser == 'true' }}
         run: pip install playwright==1.48.0 && python -m playwright install --with-deps chromium
       - name: Fetch data
