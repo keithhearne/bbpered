@@ -25,15 +25,4 @@ DTSTART:19701025T030000
 RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
 END:STANDARD
 END:VTIMEZONE
-BEGIN:VEVENT
-UID:p11rod-32828925@bbpered
-DTSTAMP:20261213T162500Z
-DTSTART;TZID=Europe/Stockholm:20261213T113000
-DTEND;TZID=Europe/Stockholm:20261213T130000
-SUMMARY:🏀 Kvarnby Basket – P11 Röd
-DESCRIPTION:USM U16 · Omg 3 Grupp 1 · Borta\nAllt om matchen: https://ke
- ithhearne.github.io/bbpered/
-LOCATION:Sörgårdshallen
-URL:https://keithhearne.github.io/bbpered/
-END:VEVENT
 END:VCALENDAR
