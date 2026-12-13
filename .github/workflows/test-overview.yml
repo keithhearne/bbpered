@@ -15,11 +15,12 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - run: pip install requests==2.32.3 pillow==10.4.0
-      - name: Save sample pages
-        run: python scraper/test/fetch_samples.py
+      - name: Run the new overview reader (dry run, no data.json/live.json changes)
+        run: python scraper/test/test_overview.py 2>&1 | tee samples_log.txt
+      - run: mkdir -p samples && mv samples_log.txt samples/ && ls samples
       - name: Put samples on throwaway branch overview-samples
         run: |
-          cd samples && gzip -9 *.html && git init -q && git checkout -q -b overview-samples
+          cd samples && (gzip -9 *.html 2>/dev/null || true) && git init -q && git checkout -q -b overview-samples
           git config user.name p11-bot && git config user.email p11-bot@users.noreply.github.com
           git add . && git commit -qm "Sample pages $(date -u +%FT%TZ)"
           git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" overview-samples
