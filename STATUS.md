@@ -2,8 +2,8 @@
 
 This file is rewritten every time the update job runs (Swedish time).
 
-- **Last run:** 2026-12-13 18:27 — Game day — tables kept up to date
-- **Data last refreshed:** 2026-12-13 18:27
+- **Last run:** 2026-12-13 18:57 — Game day — tables kept up to date
+- **Data last refreshed:** 2026-12-13 18:57
 
 GitHub decides when scheduled runs actually start, and sometimes skips them; see the README.
 
@@ -11,6 +11,7 @@ GitHub decides when scheduled runs actually start, and sometimes skips them; see
 
 | Time | What happened |
 |---|---|
+| 2026-12-13 18:57 | Game day — tables kept up to date |
 | 2026-12-13 18:27 | Game day — tables kept up to date |
 | 2026-12-13 17:56 | Game day — tables kept up to date |
 | 2026-12-13 17:25 | Profixio update failed |
@@ -50,4 +51,3 @@ GitHub decides when scheduled runs actually start, and sometimes skips them; see
 | 2026-12-12 16:07 | Game day — next game 17:45 |
 | 2026-12-12 16:05 | Run time limit reached — a new run takes over |
 | 2026-12-12 15:49 | Game day — next game 17:45 |
-| 2026-12-12 15:17 | Game day — next game 17:45 |
