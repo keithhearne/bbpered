@@ -2,8 +2,8 @@
 
 This file is rewritten every time the update job runs (Swedish time).
 
-- **Last run:** 2026-12-13 12:49 — Profixio update failed
-- **Data last refreshed:** 2026-12-13 12:49
+- **Last run:** 2026-12-13 12:54 — Profixio update failed
+- **Data last refreshed:** 2026-12-13 12:54
 
 GitHub decides when scheduled runs actually start, and sometimes skips them; see the README.
 
@@ -11,6 +11,7 @@ GitHub decides when scheduled runs actually start, and sometimes skips them; see
 
 | Time | What happened |
 |---|---|
+| 2026-12-13 12:54 | Profixio update failed |
 | 2026-12-13 12:49 | Profixio update failed |
 | 2026-12-13 12:40 | Live mode: waiting for / checking the game |
 | 2026-12-13 02:29 | Checked — nothing due |
@@ -50,4 +51,3 @@ GitHub decides when scheduled runs actually start, and sometimes skips them; see
 | 2026-12-12 10:59 | Live mode: waiting for / checking the game |
 | 2026-12-12 10:56 | Live mode: waiting for / checking the game |
 | 2026-12-12 10:40 | Live mode: waiting for / checking the game |
-| 2026-12-12 10:25 | Live mode: waiting for / checking the game |
