@@ -1,0 +1,48 @@
+
+===== full =====
+17:47:15 Profixio serie
+17:47:24   18 of our games
+17:47:24 Profixio usm
+17:47:32   4 of our games
+17:47:32 Profixio k1187088
+17:47:40   4 of our games
+17:47:40 Profixio k1188000
+17:47:48   3 of our games
+17:47:48   match log 32828921
+17:47:50   match log 32828923
+17:47:53   match log 32828925
+Profixio failed flag: False
+serie: games 18 (before 18), played 9 (before 9), table rows 19 (before 19)
+usm: games 4 (before 4), played 4 (before 4), table rows 5 (before 5)
+k1187088: games 4 (before 4), played 4 (before 4), table rows 5 (before 5)
+k1188000: games 3 (before 3), played 3 (before 0), table rows 4 (before 4)
+    32828921 ['2026-12-12', '10:00', 'KFUM Blackebergs IK', 'Södertälje BBK', 'Västerbergsskolan', None, None, '32828921'] -> ['2026-12-12', '10:00', 'KFUM Blackebergs IK', 'Södertälje BBK', 'Västerbergsskolan', 68, 72, '32828921']
+    32828923 ['2026-12-12', '17:45', 'Eastside Falcons', 'KFUM Blackebergs IK', 'Västerbergsskolan', None, None, '32828923'] -> ['2026-12-12', '17:45', 'Eastside Falcons', 'KFUM Blackebergs IK', 'Västerbergsskolan', 88, 83, '32828923']
+    32828925 ['2026-12-13', '11:30', 'Kvarnby Basket', 'KFUM Blackebergs IK', 'Sörgårdshallen', None, None, '32828925'] -> ['2026-12-13', '11:30', 'Kvarnby Basket', 'KFUM Blackebergs IK', 'Sörgårdshallen', 76, 69, '32828925']
+    table now: [(1, 'Kvarnby Basket', 3, 3, 0), (2, 'Eastside Falcons', 3, 2, 1), (3, 'Södertälje BBK', 3, 1, 2), (4, 'KFUM Blackebergs IK', 3, 0, 3)]
+new comps: [] | match logs: ['32828921', '32828923', '32828925'] | line-ups: ['32828921', '32828923', '32828925'] | live: {}
+
+===== live_only =====
+17:47:56 Profixio serie
+17:47:59   7 of our games
+17:47:59   kept 11 game(s) missing from this read: ['32726246', '32726271', '32726284', '32726293', '32726376', '32726369', '32726386', '32726392', '32726405', '32726412', '32727708']
+17:47:59 Profixio usm
+17:48:04   4 of our games
+17:48:04 Profixio k1187088
+17:48:08   4 of our games
+17:48:08 Profixio k1188000
+17:48:12   3 of our games
+17:48:12   match log 32828921
+17:48:14   match log 32828923
+17:48:16   match log 32828925
+Profixio failed flag: False
+serie: games 18 (before 18), played 9 (before 9), table rows 19 (before 19)
+usm: games 4 (before 4), played 4 (before 4), table rows 5 (before 5)
+k1187088: games 4 (before 4), played 4 (before 4), table rows 5 (before 5)
+k1188000: games 3 (before 3), played 3 (before 0), table rows 4 (before 4)
+    32828921 ['2026-12-12', '10:00', 'KFUM Blackebergs IK', 'Södertälje BBK', 'Västerbergsskolan', None, None, '32828921'] -> ['2026-12-12', '10:00', 'KFUM Blackebergs IK', 'Södertälje BBK', 'Västerbergsskolan', 68, 72, '32828921']
+    32828923 ['2026-12-12', '17:45', 'Eastside Falcons', 'KFUM Blackebergs IK', 'Västerbergsskolan', None, None, '32828923'] -> ['2026-12-12', '17:45', 'Eastside Falcons', 'KFUM Blackebergs IK', 'Västerbergsskolan', 88, 83, '32828923']
+    32828925 ['2026-12-13', '11:30', 'Kvarnby Basket', 'KFUM Blackebergs IK', 'Sörgårdshallen', None, None, '32828925'] -> ['2026-12-13', '11:30', 'Kvarnby Basket', 'KFUM Blackebergs IK', 'Sörgårdshallen', 76, 69, '32828925']
+new comps: [] | match logs: ['32828921', '32828923', '32828925'] | line-ups: ['32828921', '32828923', '32828925'] | live: {}
+
+RESULT: OK
