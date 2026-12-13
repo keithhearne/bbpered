@@ -16,6 +16,7 @@ from datetime import datetime, timedelta, timezone
 from urllib.parse import quote
 from zoneinfo import ZoneInfo
 
+import atexit
 import requests
 
 TZ = ZoneInfo("Europe/Stockholm")
@@ -64,15 +65,73 @@ S.headers["User-Agent"] = UA
 S.headers["Accept-Language"] = "sv-SE,sv;q=0.9"
 
 
+# Profixio has refused plain script downloads (HTTP 403) since 10 Dec 2026, while a real browser still gets through
+# (the nightly competition check, which uses one, kept working). So Profixio pages are read with a headless
+# Chromium (Playwright), still with our own User-Agent and the same polite pace. Other sources use requests.
+_BROWSER = {}
+PROFIXIO_FAILED = False   # set when a Profixio read fails in the current build; write_status() reports it
+
+
+def _browser_page():
+    if "page" not in _BROWSER:
+        from playwright.sync_api import sync_playwright
+        pw = sync_playwright().start()
+        b = pw.chromium.launch()
+        ctx = b.new_context(locale="sv-SE", user_agent=UA, extra_http_headers={"Accept-Language": "sv-SE,sv;q=0.9"})
+        _BROWSER.update(pw=pw, browser=b, page=ctx.new_page())
+    return _BROWSER["page"]
+
+
+def _browser_close():
+    try:
+        if "browser" in _BROWSER:
+            _BROWSER["browser"].close()
+            _BROWSER["pw"].stop()
+    except Exception:  # noqa: BLE001
+        pass
+    _BROWSER.clear()
+
+
+atexit.register(_browser_close)
+
+
+def browser_get(url):
+    """The page's HTML exactly as the server sent it (not the DOM after scripts ran), read in the browser."""
+    pg = _browser_page()
+    r = pg.goto(url, wait_until="domcontentloaded", timeout=60000)
+    if r is None or r.status != 200:
+        # a bot check may need its script to run first; give it a moment, then ask again with its cookies
+        pg.wait_for_timeout(4000)
+        r = pg.goto(url, wait_until="domcontentloaded", timeout=60000)
+    if r is None or r.status != 200:
+        raise RuntimeError(f"HTTP {r.status if r else '?'} (browser)")
+    return r.text()
+
+
+def has_browser():
+    try:
+        import playwright  # noqa: F401
+        return True
+    except ImportError:
+        return False
+
+
 def get(url, **kw):
+    use_browser = "profixio.com" in url and not kw and has_browser()
     for attempt in range(3):
         try:
+            if use_browser:
+                txt = browser_get(url)
+                time.sleep(1.5)  # be gentle with the sources
+                return txt
             r = S.get(url, timeout=40, **kw)
             r.raise_for_status()
             time.sleep(1.5)  # be gentle with the sources
             return r.text
         except Exception as e:  # noqa: BLE001
             print(f"  fetch failed ({attempt + 1}/3): {url} {e}")
+            if use_browser and "HTTP" not in str(e):
+                _browser_close()  # a crashed/hung browser: start a fresh one on the next try
             time.sleep(5 * (attempt + 1))
     raise RuntimeError(f"could not fetch {url}")
 
@@ -224,6 +283,8 @@ def parse_match_log(page, team_web_id):
 
 
 def scrape_profixio(prev, live_only=False):
+    global PROFIXIO_FAILED
+    PROFIXIO_FAILED = False
     out = {"series": {}, "pbp": {}, "lineups": {}, "logos": {}, "live": {}}
     prev_series = prev.get("series", {})
     out["comps"] = {}
@@ -239,6 +300,7 @@ def scrape_profixio(prev, live_only=False):
                     queue.append((nk, nc))
             matches = parse_matches(page)
         except Exception as e:  # noqa: BLE001
+            PROFIXIO_FAILED = True
             log("  matches failed:", e)
             out["series"][key] = prev_series.get(key, {})
             continue
@@ -343,7 +405,7 @@ LAST_DISCOVERY = {}
 def discover(prev):
     """Look through the club's registrations for competitions P11 Röd has been entered into that we don't follow yet."""
     try:
-        from playwright.sync_api import sync_playwright
+        import playwright  # noqa: F401
     except ImportError:
         log("discovery skipped (no browser installed)")
         return prev.get("comps", {})
@@ -351,9 +413,8 @@ def discover(prev):
     known = {c["teamWebId"] for c in SERIES.values()} | {c["teamWebId"] for c in comps.values()}
     seen = {}
     try:
-        with sync_playwright() as p:
-            b = p.chromium.launch()
-            pg = b.new_page(locale="sv-SE", user_agent=UA)
+        if True:  # shares the one browser used for Profixio pages (two Playwright instances can't run side by side)
+            pg = _browser_page().context.new_page()
             pg.goto(REG_URL, wait_until="networkidle", timeout=90000)
             pg.wait_for_timeout(2000)
             for n in range(1, 30):
@@ -364,7 +425,7 @@ def discover(prev):
                     break
                 nxt.click()
                 pg.wait_for_timeout(2500)
-            b.close()
+            pg.close()
     except Exception as e:  # noqa: BLE001
         log("discovery failed:", e)
         return comps
@@ -812,6 +873,8 @@ def write_status(result, mode):
                 st = json.load(f)
         except Exception:  # noqa: BLE001
             st = {}
+    if PROFIXIO_FAILED and mode != "skip":
+        result = "Profixio update failed"
     t = now().strftime("%Y-%m-%dT%H:%M")
     hist = ([[t, mode, result]] + st.get("history", []))[:40]
     data_updated = ""
@@ -1014,7 +1077,7 @@ def main():
         out = os.environ.get("GITHUB_OUTPUT")
         if out:
             with open(out, "a") as f:
-                f.write(f"browser={'true' if needs_browser(force, mode, info, prev) else 'false'}\n")
+                f.write(f"browser={'true' if mode != 'skip' else 'false'}\n")  # Profixio needs the browser on every real run
         return
     if mode == "skip":
         write_status("Checked — nothing due", "skip")
