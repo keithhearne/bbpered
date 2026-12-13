@@ -285,6 +285,98 @@ def parse_match_log(page, team_web_id):
     return pbp, lu
 
 
+# ---------- Profixio overview pages (since Dec 2026) ----------
+# Profixio's team pages (/teams/...) are refused to scripts and data centres since 10 Dec 2026 (Cloudflare).
+# The competition overview pages (/category/<k>) are not, and hold the same data:
+#   /category/<k>                    upcoming games ("Kommande", the nearest ~20) + the tables
+#   /category/<k>?segment=historikk  played games ("Spelade", the latest ~20) + the tables
+#   ...&expandmatch=<id>             the same page with that game's match log and line-ups
+# When the page loads, the browser makes ONE follow-up call (Livewire "loadPosts") that returns the full lists
+# (whole season) and the full table; overview_page(full=True) makes that same call. If it fails, the plain
+# page is used (nearest/latest ~20 games; games read earlier are kept anyway).
+
+def category_url(cfg):
+    lg = re.search(r"/app/(leagueid\d+)/", cfg["url"]).group(1)
+    k = re.search(r"[?&]k=(\d+)", cfg["url"]) or re.search(r"/category/(\d+)", cfg["url"])
+    return f"https://www.profixio.com/app/{lg}/category/{k.group(1)}"
+
+
+def livewire_full(page, referer):
+    """Make the page's own 'loadPosts' call and return the HTML it renders (all games + full table), or None."""
+    token = re.search(r'name="csrf-token" content="([^"]+)"', page)
+    snap = None
+    for raw in re.findall(r'wire:snapshot="([^"]+)"', page):
+        v = html.unescape(raw)
+        if '"matches.matches-per-category"' in v:
+            snap = v
+            break
+    if not token or not snap:
+        log("  full list: no Livewire snapshot/token on the page")
+        return None
+    try:
+        r = S.post("https://www.profixio.com/app/livewire/update", timeout=40,
+                   headers={"Content-Type": "application/json", "X-Livewire": "1", "X-CSRF-TOKEN": token.group(1),
+                            "Referer": referer, "Origin": "https://www.profixio.com"},
+                   json={"_token": token.group(1), "components": [{"snapshot": snap, "updates": {},
+                         "calls": [{"path": "", "method": "loadPosts", "params": []}]}]})
+        time.sleep(1.5)
+        if r.status_code != 200:
+            log("  full list: HTTP", r.status_code)
+            return None
+        return r.json()["components"][0]["effects"]["html"]
+    except Exception as e:  # noqa: BLE001
+        log("  full list failed:", e)
+        return None
+
+
+def overview_page(cfg, segment="", full=True, expand=None):
+    url = category_url(cfg)
+    if segment:
+        url = addq(url, "segment=" + segment)
+    if expand:
+        url = addq(url, "expandmatch=" + str(expand))
+    page = get(url)
+    if full:
+        more = livewire_full(page, url)
+        if more:
+            return more, True
+    return page, False
+
+
+def our_games(matches, cfg):
+    team = clean(cfg.get("team") or OUR)
+    return [m for m in matches if clean(m["home"]) == team or clean(m["away"]) == team]
+
+
+def our_table(page, cfg):
+    """The table of the group our team plays in (an overview page shows every group of the competition)."""
+    team = clean(cfg.get("team") or OUR)
+    parts = re.split(r'(?=wire:key="sectionpulje)', page)
+    for part in parts:
+        rows, logos = parse_table(part)
+        if any(r[1] == team for r in rows):
+            return rows, logos
+    return None, {}
+
+
+def read_overview(cfg, live_only=False):
+    """Our games (both segments, de-duplicated) and our group's table from the overview pages."""
+    seen, games, table, logos, complete = set(), [], None, {}, True
+    pages = []
+    for seg in ("", "historikk"):
+        page, full = overview_page(cfg, seg, full=not live_only)
+        complete = complete and full
+        pages.append(page)
+        for m in our_games(parse_matches(page), cfg):
+            if m["id"] not in seen:
+                seen.add(m["id"])
+                games.append(m)
+        if table is None and not live_only:
+            table, logos = our_table(page, cfg)
+    games.sort(key=lambda m: (m["date"], m["time"]))
+    return games, table, logos, complete, pages
+
+
 def scrape_profixio(prev, live_only=False):
     global PROFIXIO_FAILED
     PROFIXIO_FAILED = False
@@ -296,12 +388,12 @@ def scrape_profixio(prev, live_only=False):
         key, cfg = queue.pop(0)
         log("Profixio", key)
         try:
-            page = get(cfg["url"])
+            matches, ov_table, ov_logos, complete, pages = read_overview(cfg, live_only)
+            log(f"  {len(matches)} of our games" + ("" if complete or live_only else " (full list unavailable: nearest games only)"))
             if not live_only:
-                for nk, nc in find_rounds(page, cfg, [c for _, c in queue] + list(out["comps"].values()), prev).items():
+                for nk, nc in find_rounds(pages[0], cfg, [c for _, c in queue] + list(out["comps"].values()), prev).items():
                     out["comps"][nk] = nc
                     queue.append((nk, nc))
-            matches = parse_matches(page)
         except Exception as e:  # noqa: BLE001
             PROFIXIO_FAILED = True
             log("  matches failed:", e)
@@ -313,11 +405,11 @@ def scrape_profixio(prev, live_only=False):
             continue
         table = prev_series.get(key, {}).get("table", [])
         if not live_only:
-            try:
-                table, logos = parse_table(get(addq(cfg["url"], "tab=table")))
-                out["logos"].update(logos)
-            except Exception as e:  # noqa: BLE001
-                log("  table failed:", e)
+            if ov_table and (complete or len(ov_table) >= len(table)):
+                table = ov_table
+                out["logos"].update(ov_logos)
+            else:
+                log("  table incomplete on the page — keeping the previous table")
         rows = []
         old_venue = {r[7]: r[4] for r in prev_series.get(key, {}).get("matches", []) if len(r) > 7 and r[4]}
         for m in matches:
@@ -340,7 +432,8 @@ def scrape_profixio(prev, live_only=False):
             if want:
                 try:
                     log("  match log", m["id"])
-                    pbp, lu = parse_match_log(get(addq(cfg["url"], "expandmatch=" + m["id"])), cfg["teamWebId"])
+                    pbp, lu = parse_match_log(overview_page(cfg, "" if m["live"] or not m["result"] else "historikk",
+                                                             full=False, expand=m["id"])[0], cfg["teamWebId"])
                     if pbp and pbp["ev"]:
                         out["pbp"][m["id"]] = pbp
                     if lu:
@@ -360,34 +453,36 @@ def scrape_profixio(prev, live_only=False):
 
 
 def find_rounds(page, cfg, also, prev):
-    """A team page lists every competition (Profixio "klasse") the same team is entered in, e.g. the next
-    Ungdoms-SM round ("Omg 2") once it is published. Return the ones we don't follow yet, so they get
-    their own fixtures and table (scores empty until played)."""
-    m = re.search(r"/app/(leagueid\d+)/teams/(\d+)", cfg["url"])
-    if not m:
+    """An overview page links to the other rounds of the same competition (e.g. "Pojkar U16 USM - Omg 3").
+    A round we don't follow yet, whose page lists our team, gets its own fixtures and table."""
+    lg = re.search(r"/app/(leagueid\d+)/", cfg["url"])
+    if not lg:
         return {}
-    urls = [c["url"] for c in all_series(prev).values()] + [c["url"] for c in also]
-    known = {k for u in urls for k in re.findall(r"[?&]k=(\d+)", u)}
+    lg, tw = lg.group(1), cfg["teamWebId"]
+    urls = [c["url"] for c in all_series(prev).values()] + [c["url"] for c in also] + [cfg["url"]]
+    known = {k for u in urls for k in re.findall(r"[?&]k=(\d+)|/category/(\d+)", u) for k in k if k}
     new = {}
-    for k, label in re.findall(r'wire:click="chooseKlasse\((\d+)\)"[^>]*>\s*([^<]+?)\s*</button>', page):
+    for k, label in re.findall(rf'href="https://www\.profixio\.com/app/{lg}/category/(\d+)"[^>]*>\s*([^<]+?)\s*</a>', page):
         label = clean(label)
         if k in known or "k" + k in new or "Pojkar U16" not in label:
             continue
+        try:
+            cat = get(f"https://www.profixio.com/app/{lg}/category/{k}")
+        except Exception as e:  # noqa: BLE001
+            log("  round check failed:", k, e)
+            continue
+        i = cat.find(f"teams/{tw}?k={k}")
+        if i < 0:
+            continue  # our team isn't in this round
         omg = re.search(r"Omg\.?\s*(\d+)", label, re.I)
         usm = "USM" in label or "Ungdoms-SM" in label
         short = "USM" if usm else "RM" if "RM" in label or "Riksmästerskap" in label else "Serie"
-        group = ""
-        try:
-            cat = get(f"https://www.profixio.com/app/{m.group(1)}/category/{k}")
-            i = cat.find(f"teams/{m.group(2)}")
-            g = re.findall(r">\s*(Grupp [^<]{1,20}?)\s*<", cat[:i]) if i > 0 else []
-            group = g[-1] if g else ""
-        except Exception as e:  # noqa: BLE001
-            log("  group lookup failed:", e)
+        g = re.findall(r">\s*(Grupp [^<]{1,20}?)\s*<", cat[:i])
+        group = g[-1] if g else ""
         part = " ".join(x for x in [f"Omg {omg.group(1)}" if omg else "", group] if x)
         head = (("USM U16" if usm else short + " U16") + (" · " + part if part else "")).strip()
         name = ("Ungdoms-SM · Pojkar U16" if usm else label) + (f", omgång {omg.group(1)}" if omg else "") + (f" {group.lower()}" if group else "")
-        new["k" + k] = {"url": f"https://www.profixio.com/app/{m.group(1)}/teams/{m.group(2)}?k={k}", "teamWebId": int(m.group(2)),
+        new["k" + k] = {"url": f"https://www.profixio.com/app/{lg}/teams/{tw}?k={k}", "teamWebId": tw,
                         "team": cfg.get("team") or OUR, "short": short,
                         "head": head, "name": name, "found": now().strftime("%Y-%m-%d")}
         log("  new round/competition:", head, new["k" + k]["url"])
