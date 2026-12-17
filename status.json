@@ -1,8 +1,13 @@
 {
- "lastCheck": "2026-12-17T01:52",
- "lastResult": "Checked — nothing due",
- "dataUpdated": "2026-12-16T08:59",
+ "lastCheck": "2026-12-17T08:07",
+ "lastResult": "Full update (nightly check)",
+ "dataUpdated": "2026-12-17T08:07",
  "history": [
+  [
+   "2026-12-17T08:07",
+   "full",
+   "Full update (nightly check)"
+  ],
   [
    "2026-12-17T01:52",
    "skip",
@@ -195,11 +200,6 @@
   ],
   [
    "2026-12-12T19:08",
-   "live",
-   "Live mode: waiting for / checking the game"
-  ],
-  [
-   "2026-12-12T18:53",
    "live",
    "Live mode: waiting for / checking the game"
   ]
