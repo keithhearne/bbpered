@@ -2,8 +2,8 @@
 
 This file is rewritten every time the update job runs (Swedish time).
 
-- **Last run:** 2026-12-19 18:15 — Game day — tables kept up to date
-- **Data last refreshed:** 2026-12-19 18:15
+- **Last run:** 2026-12-19 18:46 — Game day — tables kept up to date
+- **Data last refreshed:** 2026-12-19 18:46
 
 GitHub decides when scheduled runs actually start, and sometimes skips them; see the README.
 
@@ -11,6 +11,7 @@ GitHub decides when scheduled runs actually start, and sometimes skips them; see
 
 | Time | What happened |
 |---|---|
+| 2026-12-19 18:46 | Game day — tables kept up to date |
 | 2026-12-19 18:15 | Game day — tables kept up to date |
 | 2026-12-19 17:45 | Game day — tables kept up to date |
 | 2026-12-19 17:14 | Game day — tables kept up to date |
@@ -50,4 +51,3 @@ GitHub decides when scheduled runs actually start, and sometimes skips them; see
 | 2026-12-16 19:51 | Checked — nothing due |
 | 2026-12-16 08:59 | Full update (nightly check) |
 | 2026-12-15 18:00 | Full update (daily check (the night run was missed)) |
-| 2026-12-15 00:18 | Checked — nothing due |
