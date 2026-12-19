@@ -1,8 +1,13 @@
 {
- "lastCheck": "2026-12-19T12:52",
+ "lastCheck": "2026-12-19T13:07",
  "lastResult": "Live update (1 game(s) in progress)",
- "dataUpdated": "2026-12-19T12:52",
+ "dataUpdated": "2026-12-19T13:07",
  "history": [
+  [
+   "2026-12-19T13:07",
+   "live",
+   "Live update (1 game(s) in progress)"
+  ],
   [
    "2026-12-19T12:52",
    "live",
@@ -195,11 +200,6 @@
   ],
   [
    "2026-12-13T15:55",
-   "live",
-   "Profixio update failed"
-  ],
-  [
-   "2026-12-13T15:25",
    "live",
    "Profixio update failed"
   ]
