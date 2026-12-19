@@ -2,8 +2,8 @@
 
 This file is rewritten every time the update job runs (Swedish time).
 
-- **Last run:** 2026-12-19 13:23 — Live update (1 game(s) in progress)
-- **Data last refreshed:** 2026-12-19 13:23
+- **Last run:** 2026-12-19 13:32 — Live mode: waiting for / checking the game
+- **Data last refreshed:** 2026-12-19 13:32
 
 GitHub decides when scheduled runs actually start, and sometimes skips them; see the README.
 
@@ -11,6 +11,7 @@ GitHub decides when scheduled runs actually start, and sometimes skips them; see
 
 | Time | What happened |
 |---|---|
+| 2026-12-19 13:32 | Live mode: waiting for / checking the game |
 | 2026-12-19 13:23 | Live update (1 game(s) in progress) |
 | 2026-12-19 13:07 | Live update (1 game(s) in progress) |
 | 2026-12-19 12:52 | Live update (1 game(s) in progress) |
@@ -50,4 +51,3 @@ GitHub decides when scheduled runs actually start, and sometimes skips them; see
 | 2026-12-13 17:56 | Game day — tables kept up to date |
 | 2026-12-13 17:25 | Profixio update failed |
 | 2026-12-13 16:55 | Profixio update failed |
-| 2026-12-13 16:25 | Profixio update failed |
