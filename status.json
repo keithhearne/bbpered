@@ -1,8 +1,13 @@
 {
- "lastCheck": "2026-12-19T10:01",
+ "lastCheck": "2026-12-19T10:32",
  "lastResult": "Game day — next game 12:00",
- "dataUpdated": "2026-12-19T10:01",
+ "dataUpdated": "2026-12-19T10:32",
  "history": [
+  [
+   "2026-12-19T10:32",
+   "live",
+   "Game day — next game 12:00"
+  ],
   [
    "2026-12-19T10:01",
    "live",
@@ -197,11 +202,6 @@
    "2026-12-13T12:49",
    "live",
    "Profixio update failed"
-  ],
-  [
-   "2026-12-13T12:40",
-   "live",
-   "Live mode: waiting for / checking the game"
   ]
  ]
 }
