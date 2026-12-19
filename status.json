@@ -1,8 +1,13 @@
 {
- "lastCheck": "2026-12-19T15:11",
- "lastResult": "Run time limit reached — a new run takes over",
- "dataUpdated": "2026-12-19T15:11",
+ "lastCheck": "2026-12-19T15:12",
+ "lastResult": "Game day — tables kept up to date",
+ "dataUpdated": "2026-12-19T15:12",
  "history": [
+  [
+   "2026-12-19T15:12",
+   "live",
+   "Game day — tables kept up to date"
+  ],
   [
    "2026-12-19T15:11",
    "full",
@@ -195,11 +200,6 @@
   ],
   [
    "2026-12-13T19:59",
-   "live",
-   "Game day — tables kept up to date"
-  ],
-  [
-   "2026-12-13T19:28",
    "live",
    "Game day — tables kept up to date"
   ]
