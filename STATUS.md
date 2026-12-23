@@ -2,8 +2,8 @@
 
 This file is rewritten every time the update job runs (Swedish time).
 
-- **Last run:** 2026-12-23 00:29 — Checked — nothing due
-- **Data last refreshed:** 2026-12-22 04:50
+- **Last run:** 2026-12-23 04:36 — Full update (nightly check)
+- **Data last refreshed:** 2026-12-23 04:36
 
 GitHub decides when scheduled runs actually start, and sometimes skips them; see the README.
 
@@ -11,6 +11,7 @@ GitHub decides when scheduled runs actually start, and sometimes skips them; see
 
 | Time | What happened |
 |---|---|
+| 2026-12-23 04:36 | Full update (nightly check) |
 | 2026-12-23 00:29 | Checked — nothing due |
 | 2026-12-22 19:12 | Checked — nothing due |
 | 2026-12-22 12:21 | Checked — nothing due |
@@ -50,4 +51,3 @@ GitHub decides when scheduled runs actually start, and sometimes skips them; see
 | 2026-12-19 13:32 | Live mode: waiting for / checking the game |
 | 2026-12-19 13:23 | Live update (1 game(s) in progress) |
 | 2026-12-19 13:07 | Live update (1 game(s) in progress) |
-| 2026-12-19 12:52 | Live update (1 game(s) in progress) |
