@@ -1,8 +1,13 @@
 {
- "lastCheck": "2026-12-27T11:03",
+ "lastCheck": "2026-12-27T17:54",
  "lastResult": "Full update (weekend check)",
- "dataUpdated": "2026-12-27T11:03",
+ "dataUpdated": "2026-12-27T17:54",
  "history": [
+  [
+   "2026-12-27T17:54",
+   "full",
+   "Full update (weekend check)"
+  ],
   [
    "2026-12-27T11:03",
    "full",
@@ -195,11 +200,6 @@
   ],
   [
    "2026-12-19T20:48",
-   "live",
-   "Game day — tables kept up to date"
-  ],
-  [
-   "2026-12-19T20:18",
    "live",
    "Game day — tables kept up to date"
   ]
