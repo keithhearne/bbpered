@@ -1,8 +1,13 @@
 {
- "lastCheck": "2026-12-30T01:24",
- "lastResult": "Checked — nothing due",
- "dataUpdated": "2026-12-29T03:54",
+ "lastCheck": "2026-12-30T08:08",
+ "lastResult": "Full update (nightly check)",
+ "dataUpdated": "2026-12-30T08:08",
  "history": [
+  [
+   "2026-12-30T08:08",
+   "full",
+   "Full update (nightly check)"
+  ],
   [
    "2026-12-30T01:24",
    "skip",
@@ -197,11 +202,6 @@
    "2026-12-20T13:00",
    "full",
    "Full update (weekend check)"
-  ],
-  [
-   "2026-12-20T07:07",
-   "full",
-   "Full update (nightly check)"
   ]
  ]
 }
